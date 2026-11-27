@@ -34,3 +34,6 @@
 - PC(1280px)·모바일(375px) 화면 캡처로 확인 후 브라우저 실행. 로컬 파일이며 외부 게시 안 함
 - GitHub CLI(gh) 2.106.0을 winget으로 설치, `gh --version` 확인. GitHub 로그인(`gh auth login`)은 아직 안 함
 - GitHub 로그인 완료 확인 (`gh auth status`: 계정 leewj01-dot, HTTPS, 토큰은 keyring 저장)
+- GitHub private 레포 `leewj01-dot/claude-workspace`에 업로드: 커밋 `Initial setup`(930cf3c), 파일 9개. 이미 있던 레포라 기존 `Initial commit` 위에 추가(강제 업로드 안 함)
+- `.gitignore`로 `.env`, 복구 코드, 이력서, CSV, 백업 파일 제외. 기존 `.gitignore`·`README.md`는 `.bak`으로 백업
+- 브랜치 `feature/dark-mode`에서 `portfolio/index.html`을 다크모드(색상만 변경)로 수정. PC 1280px·모바일 375px 캡처로 확인

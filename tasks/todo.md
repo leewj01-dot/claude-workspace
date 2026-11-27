@@ -29,10 +29,21 @@
 - [x] 0. 제외 파일 목록 확인받기 (사용자 OK)
 - [x] 1. `.gitignore` 백업(`.bak`) 후 민감 파일 제외 규칙 추가
 - [x] 2. `README.md` 백업 후 폴더 구조 정리
-- [ ] 3. `git init` + 이 폴더 전용 작성자 설정(GitHub noreply 이메일)
-- [ ] 4. 올라갈 파일 목록 점검 후 첫 커밋 `Initial setup`
-- [ ] 5. private 레포 생성 + push, 공개 범위·파일 목록 확인
-- [ ] 6. `progress.md`에 기록
+- [x] 3. `git init` + 이 폴더 전용 작성자 설정(GitHub noreply 이메일)
+- [x] 4. 올라갈 파일 목록 점검 후 커밋 `Initial setup` (기존 `Initial commit` 위에 추가)
+- [x] 5. 기존 private 레포에 push, 공개 범위·파일 목록 확인
+- [x] 6. `progress.md`에 기록
+
+---
+
+## 2026-11-27 포트폴리오 다크모드
+
+- [x] 0. 계획 확인받기 (사용자 OK)
+- [x] 1. 새 브랜치 `feature/dark-mode` 만들기
+- [x] 2. `portfolio/index.html` 색상을 다크모드로 변경
+- [x] 3. PC(1280px)·모바일(375px) 화면 캡처로 확인
+- [x] 4. `todo.md`·`progress.md` 기록 후 브랜치에 커밋
+- [ ] 5. 확인 통과 시 `main`에 머지하고 GitHub에 push, 결과 확인
 
 ---
 
