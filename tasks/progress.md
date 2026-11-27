@@ -37,3 +37,5 @@
 - GitHub private 레포 `leewj01-dot/claude-workspace`에 업로드: 커밋 `Initial setup`(930cf3c), 파일 9개. 이미 있던 레포라 기존 `Initial commit` 위에 추가(강제 업로드 안 함)
 - `.gitignore`로 `.env`, 복구 코드, 이력서, CSV, 백업 파일 제외. 기존 `.gitignore`·`README.md`는 `.bak`으로 백업
 - 브랜치 `feature/dark-mode`에서 `portfolio/index.html`을 다크모드(색상만 변경)로 수정. PC 1280px·모바일 375px 캡처로 확인
+- `feature/dark-mode`(5f88556)를 `main`에 머지(df5ef6e)하고 GitHub에 push. 로컬·원격 커밋 일치 확인
+- 브랜치 `feature/theme-toggle`에서 포트폴리오에 화이트/다크 전환 버튼 추가(처음 화면 다크, 선택 기억). 버튼 클릭·새로고침 검사와 PC·모바일 캡처 확인
