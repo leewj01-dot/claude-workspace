@@ -1,11 +1,35 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>김수민 · 마케팅 포트폴리오</title>
+<script>
+  // 화면이 그려지기 전에 저장해 둔 모드를 적용 (저장이 막혀 있으면 다크 유지)
+  try {
+    if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+  } catch (e) {}
+</script>
 <style>
+  /* 화이트 모드 색상 */
   :root {
+    color-scheme: light;
+    --main: #0f766e;
+    --main-light: #e6f4f2;
+    --text: #1f2933;
+    --sub: #5b6875;
+    --line: #e3e8ec;
+    --bg: #f7f9fa;
+    --card: #fff;
+    --hero-from: #0d9488;
+    --hero-to: #115e59;
+    --btn-bg: #fff;
+    --btn-text: #0f766e;
+    --stat-line: transparent;
+    --shadow: rgba(15, 23, 42, .08);
+  }
+  /* 다크 모드 색상 */
+  :root[data-theme="dark"] {
     color-scheme: dark;
     --main: #2dd4bf;
     --main-light: #123b40;
@@ -14,6 +38,12 @@
     --line: #2a3a4f;
     --bg: #0f172a;
     --card: #182338;
+    --hero-from: #115e59;
+    --hero-to: #0b2a33;
+    --btn-bg: #2dd4bf;
+    --btn-text: #0f172a;
+    --stat-line: #2a3a4f;
+    --shadow: rgba(0, 0, 0, .35);
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -33,15 +63,18 @@
   nav strong { color: var(--main); }
   nav ul { display: flex; gap: 18px; list-style: none; font-size: 14px; color: var(--sub); }
   nav a:hover { color: var(--main); }
+  .nav-right { display: flex; align-items: center; gap: 16px; }
+  .theme-toggle { width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; background: var(--bg); cursor: pointer; font-size: 17px; line-height: 1; }
+  .theme-toggle:hover { border-color: var(--main); }
 
-  header { background: linear-gradient(135deg, #115e59, #0b2a33); color: #fff; padding: 72px 0; }
+  header { background: linear-gradient(135deg, var(--hero-from), var(--hero-to)); color: #fff; padding: 72px 0; }
   header p.job { font-size: 15px; letter-spacing: 1px; opacity: .85; }
   header h1 { font-size: 44px; margin: 4px 0 16px; }
   header p.intro { max-width: 620px; font-size: 17px; }
-  .btn { display: inline-block; margin-top: 28px; background: var(--main); color: var(--bg); font-weight: 700; padding: 12px 26px; border-radius: 999px; }
+  .btn { display: inline-block; margin-top: 28px; background: var(--btn-bg); color: var(--btn-text); font-weight: 700; padding: 12px 26px; border-radius: 999px; }
 
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: -32px; }
-  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 12px; text-align: center; box-shadow: 0 6px 20px rgba(0, 0, 0, .35); }
+  .stat { background: var(--card); border: 1px solid var(--stat-line); border-radius: 14px; padding: 20px 12px; text-align: center; box-shadow: 0 6px 20px var(--shadow); }
   .stat b { display: block; font-size: 24px; color: var(--main); }
   .stat span { font-size: 13px; color: var(--sub); }
 
@@ -82,12 +115,15 @@
 <nav>
   <div class="wrap">
     <strong>김수민</strong>
-    <ul>
-      <li><a href="#career">경력</a></li>
-      <li><a href="#projects">프로젝트</a></li>
-      <li><a href="#skills">스킬</a></li>
-      <li><a href="#contact">연락처</a></li>
-    </ul>
+    <div class="nav-right">
+      <ul>
+        <li><a href="#career">경력</a></li>
+        <li><a href="#projects">프로젝트</a></li>
+        <li><a href="#skills">스킬</a></li>
+        <li><a href="#contact">연락처</a></li>
+      </ul>
+      <button type="button" class="theme-toggle" id="themeToggle"></button>
+    </div>
   </div>
 </nav>
 
@@ -206,6 +242,30 @@
 </main>
 
 <footer>© 2026 김수민</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var button = document.getElementById('themeToggle');
+
+    // 버튼에는 "누르면 바뀔 모드"의 아이콘을 표시
+    function updateButton() {
+      var dark = root.dataset.theme === 'dark';
+      var label = dark ? '화이트 모드로 바꾸기' : '다크 모드로 바꾸기';
+      button.textContent = dark ? '☀️' : '🌙';
+      button.setAttribute('aria-label', label);
+      button.title = label;
+    }
+
+    button.addEventListener('click', function () {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+      updateButton();
+    });
+
+    updateButton();
+  })();
+</script>
 
 </body>
 </html>
