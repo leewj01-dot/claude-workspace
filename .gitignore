@@ -1,0 +1,27 @@
+# 비밀 키·계정 정보 (절대 올리지 않음)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+id_rsa*
+id_ed25519*
+*credentials*
+*recovery-codes*
+
+# 개인정보·업무 데이터
+docs/resume*
+*.csv
+
+# 백업·임시 파일
+*.bak
+*.log
+
+# 운영체제 자동 생성 파일
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 도구 설정·설치 폴더
+.claude/settings.local.json
+node_modules/
