@@ -53,7 +53,20 @@
 - [x] 1. 새 브랜치 `feature/theme-toggle` 만들기
 - [x] 2. 두 색상 + 전환 버튼 + 선택 기억 추가 (처음 화면은 다크)
 - [x] 3. PC·모바일에서 두 모드 화면 확인, 버튼 작동 검사
-- [ ] 4. 커밋 → `main` 머지 → GitHub push, 결과 확인
+- [x] 4. 커밋 → `main` 머지 → GitHub push, 결과 확인
+
+---
+
+## 2026-11-30 포트폴리오 웹 배포 (GitHub Pages)
+
+배포는 사용자가 직접 진행. Claude는 준비까지만.
+
+- [x] 1. 새 파일 `.github/workflows/deploy-pages.yml` 추가 (`portfolio/` 폴더만 게시, 수동 실행)
+- [x] 2. `progress.md`에 기록
+- [ ] 3. (직접) 레포 공개 상태·공개할 개인정보 확인
+- [x] 4. 커밋 → `main`에 push (사용자 요청으로 Claude가 실행)
+- [ ] 5. (직접) GitHub Settings → Pages → Source를 `GitHub Actions`로 선택
+- [ ] 6. (직접) Actions 탭에서 `Run workflow` 실행 → 주소 접속 확인
 
 ---
 

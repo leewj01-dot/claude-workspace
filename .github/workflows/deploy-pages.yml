@@ -1,0 +1,38 @@
+# 포트폴리오를 GitHub Pages에 배포하는 설정
+# 자동으로 실행되지 않아요. GitHub의 Actions 탭에서 "Run workflow"를 눌러야 배포됩니다.
+name: 포트폴리오 배포
+
+on:
+  workflow_dispatch:
+
+# 배포에 필요한 최소 권한
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 배포는 한 번에 하나씩만
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # main 브랜치에서 실행했을 때만 배포
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 코드 가져오기
+        uses: actions/checkout@v7
+      - name: Pages 설정 확인
+        uses: actions/configure-pages@v6
+      - name: portfolio 폴더만 묶기
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: portfolio
+      - name: 웹에 게시
+        id: deployment
+        uses: actions/deploy-pages@v5
